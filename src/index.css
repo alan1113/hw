@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #FAF7F2;
+  --color-sand: #F1ECE3;
+  --color-ink: #1A1917;
+  --color-slate-ink: #57534E;
+  --color-crimson: #B91C1C;
+  --color-sage: #15803D;
+  --color-indigo-role: #4338CA;
+  --color-gold: #B45309;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(26, 25, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 25, 23, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

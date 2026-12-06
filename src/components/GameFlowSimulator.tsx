@@ -1,0 +1,173 @@
+import { useState } from 'react';
+import { GAME_PHASES } from '../data/werewolfData';
+import { Moon, Sun, ChevronLeft, ChevronRight, Volume2, Info } from 'lucide-react';
+
+export function GameFlowSimulator() {
+  const [stepIndex, setStepIndex] = useState(0);
+  const currentStep = GAME_PHASES[stepIndex];
+  const isNight = currentStep.phase === 'night';
+
+  return (
+    <section id="flow" className="border-b border-[#1A1917]/12 bg-[#FAF7F2] py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl">
+          <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">
+            04 / Round-by-Round Walkthrough
+          </span>
+          <h2 className="font-editorial mt-2 text-3xl font-bold tracking-tight text-[#1A1917] sm:text-4xl">
+            How a Complete Night &amp; Day Unfolds
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-[#57534E]">
+            Step through a full round from midnight to dusk. Notice how the Moderator guides hidden
+            actions in strict order before sunlight turns the table into an open courtroom.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-8 lg:grid-cols-12">
+          {/* Stepper rail */}
+          <div className="space-y-2 lg:col-span-5">
+            {GAME_PHASES.map((step, idx) => {
+              const active = idx === stepIndex;
+              const stepIsNight = step.phase === 'night';
+              return (
+                <button
+                  key={step.id}
+                  type="button"
+                  onClick={() => setStepIndex(idx)}
+                  className={`flex w-full items-center gap-3.5 rounded-xl border px-4 py-3 text-left transition-all ${
+                    active
+                      ? 'border-[#1A1917] bg-white shadow-[3px_3px_0px_0px_rgba(26,25,23,0.1)]'
+                      : 'border-[#1A1917]/10 bg-white/60 hover:bg-white'
+                  }`}
+                >
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${
+                      stepIsNight
+                        ? active
+                          ? 'bg-[#1A1917] text-[#FAF7F2]'
+                          : 'bg-[#1A1917]/8 text-[#1A1917]'
+                        : active
+                          ? 'bg-[#B45309] text-white'
+                          : 'bg-[#B45309]/12 text-[#B45309]'
+                    }`}
+                  >
+                    {stepIsNight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+                  </span>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#57534E]">
+                        {step.stepNumber}
+                      </span>
+                      <span className="font-mono text-[10px] text-[#B45309]">
+                        {step.editionBadge}
+                      </span>
+                    </div>
+                    <p className="truncate text-sm font-semibold text-[#1A1917]">{step.title}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Stage Card */}
+          <div className="lg:col-span-7">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-[#1A1917]/15 bg-white p-6 shadow-[6px_6px_0px_0px_rgba(26,25,23,0.08)] sm:p-8">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1A1917]/10 pb-4">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-semibold ${
+                      isNight
+                        ? 'bg-[#1A1917] text-[#FAF7F2]'
+                        : 'bg-[#B45309]/12 text-[#B45309]'
+                    }`}
+                  >
+                    {isNight ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
+                    {isNight ? 'Night Phase' : 'Day Phase'} · {currentStep.stepNumber}
+                  </span>
+
+                  <span className="rounded-full border border-[#1A1917]/15 bg-[#FAF7F2] px-3 py-1 font-mono text-[11px] font-medium text-[#57534E]">
+                    {currentStep.editionBadge}
+                  </span>
+                </div>
+
+                <h3 className="font-editorial mt-5 text-2xl font-bold text-[#1A1917] sm:text-3xl">
+                  {currentStep.title}
+                </h3>
+
+                {/* Moderator callout */}
+                <div className="mt-5 rounded-xl border border-[#1A1917]/12 bg-[#FAF7F2] p-4">
+                  <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
+                    <Volume2 className="h-3.5 w-3.5 text-[#B91C1C]" />
+                    Moderator Narration
+                  </div>
+                  <p className="font-editorial mt-1.5 text-base italic text-[#1A1917]">
+                    {currentStep.moderatorLine}
+                  </p>
+                </div>
+
+                <p className="mt-5 text-base leading-relaxed text-[#57534E]">
+                  {currentStep.explanation}
+                </p>
+
+                <div className="mt-5 flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs font-semibold text-[#1A1917]">
+                    Active Participants:
+                  </span>
+                  {currentStep.activeRoles.map((role) => (
+                    <span
+                      key={role}
+                      className="rounded-md bg-[#F1ECE3] px-2.5 py-1 font-mono text-xs font-medium text-[#1A1917]"
+                    >
+                      {role}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#4338CA]/20 bg-[#F8F8FD] p-4">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#4338CA]" />
+                  <div>
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#4338CA]">
+                      Rule Nuance
+                    </span>
+                    <p className="mt-0.5 text-sm leading-relaxed text-[#1A1917]">
+                      {currentStep.ruleNote}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 flex items-center justify-between border-t border-[#1A1917]/10 pt-5">
+                <button
+                  type="button"
+                  onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
+                  disabled={stepIndex === 0}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#1A1917]/20 px-4 py-2 text-xs font-semibold text-[#1A1917] transition-colors hover:bg-[#F1ECE3] disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                  Previous Step
+                </button>
+
+                <span className="font-mono text-xs text-[#57534E]">
+                  Step {stepIndex + 1} / {GAME_PHASES.length}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setStepIndex((prev) => Math.min(GAME_PHASES.length - 1, prev + 1))
+                  }
+                  disabled={stepIndex === GAME_PHASES.length - 1}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1A1917] px-4 py-2 text-xs font-semibold text-[#FAF7F2] transition-colors hover:bg-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  Next Step
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
