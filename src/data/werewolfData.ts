@@ -55,11 +55,11 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   },
   {
     year: '2010s+',
-    title: 'Taiwanese 12-Player Standard',
+    title: 'Modern 12-Player Standard',
     subtitle: 'Competitive Table & Broadcast Format',
-    location: 'Taiwan & East Asia',
+    location: 'Chinese-Speaking World',
     description:
-      'Building on those Western roots, Taiwan’s tabletop and variety-show scene refined Werewolf into a tightly balanced 12-player format featuring fixed 4-4-4 factions, Sheriff elections, and structured deductive logic.',
+      'Building on those European roots, tabletop clubs and variety shows across the Chinese-speaking world refined Werewolf into a tightly balanced 12-player format featuring fixed 4-4-4 factions, Sheriff elections, and structured deductive logic.',
   },
 ];
 
@@ -67,7 +67,6 @@ export interface SetupPillar {
   title: string;
   tag: string;
   description: string;
-  backgroundNote: string;
 }
 
 export const SETUP_PILLARS: SetupPillar[] = [
@@ -75,33 +74,25 @@ export const SETUP_PILLARS: SetupPillar[] = [
     title: 'Fixed 4-4-4 Faction Balance',
     tag: '12 Players',
     description:
-      'Every standard match seats exactly 12 players: 4 Werewolves, 4 Special Roles (Seer, Witch, Hunter, plus either Guard or Idiot), and 4 ordinary Villagers.',
-    backgroundNote:
-      'Unlike the original Western edition, which mixes arbitrary role counts for casual parties, the 12-player table guarantees consistent mathematical balance.',
+      'Every standard match seats exactly 12 players: 4 Werewolves, 4 Special Roles (Seer, Witch, Hunter, plus either Guard or Idiot), and 4 ordinary Villagers—guaranteeing consistent mathematical balance from the start.',
   },
   {
     title: 'Side Elimination Victory',
     tag: 'Win Condition',
     description:
-      'The Good side wins by eliminating all 4 Werewolves. The Werewolves win the instant they wipe out either all 4 Special Roles OR all 4 Villagers—they do not need to eliminate everyone.',
-    backgroundNote:
-      'The Western original typically uses Total Elimination (every good player must fall). Side Elimination turns role concealment into an intense mid-game bluffing battle.',
+      'The Good side wins by eliminating all 4 Werewolves. The Werewolves win the instant they wipe out either all 4 Special Roles OR all 4 Villagers—turning role concealment into an intense mid-game bluffing battle.',
   },
   {
     title: 'Day 1 Sheriff Election',
     tag: '1.5× Vote & Turn Order',
     description:
-      'Before Day 1 debate begins, players may run for Sheriff. Candidates deliver campaign speeches while non-candidates vote; the winner gains a 1.5× ballot weight and controls the speaking order.',
-    backgroundNote:
-      'In Millers Hollow, the Mayor is a lighter tie-breaking title. In the Taiwanese format, the Sheriff race is the central stage where the real Seer clashes with fake-claiming Werewolves.',
+      'Before Day 1 debate begins, players may run for Sheriff. Candidates deliver campaign speeches while non-candidates vote; the winner gains a 1.5× ballot weight, sets the speaking order, and anchors the clash between real and fake Seers.',
   },
   {
     title: 'Hidden Roles Upon Elimination',
     tag: 'No Card Flips',
     description:
-      'When players fall at night or by daytime vote, their role cards stay face down. Night-1 victims and exiled players give brief Last Words to share final deductions before leaving.',
-    backgroundNote:
-      'Because dead cards are never revealed, the table must deduce from speeches and potion clues whether a fallen player was a Villager, a Special Role, or a Werewolf.',
+      'When players fall at night or by daytime vote, their role cards stay face down. Night-1 victims and exiled players give brief Last Words to share final deductions before leaving the table.',
   },
 ];
 
@@ -345,7 +336,7 @@ export const GAME_PHASES: GameStep[] = [
     moderatorLine:
       '"Discussion begins from the seat chosen by the Sheriff and proceeds around the circle."',
     explanation:
-      'Unlike freeform Western cross-talk, players speak one at a time on strict turns without interruption. Speakers compare Seer claims, potion clues, and voting contradictions.',
+      'Unlike freeform party cross-talk, players speak one at a time on strict turns without interruption. Speakers compare Seer claims, potion clues, and voting contradictions.',
     ruleNote:
       'At any point during daytime speeches, a Werewolf may flip their card to "Self-Destruct," instantly cutting off debate and skipping straight to night.',
   },

@@ -22,9 +22,9 @@ export function Footer() {
               <span className="font-editorial text-lg font-bold">Werewolf Field Guide</span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-white/70">
-              An English tabletop introduction focused on the 12-player Taiwanese format of
-              Werewolf, tracing its evolution from classic social deduction roots into a tightly
-              balanced game of logic and persuasion.
+              An English tabletop introduction focused on the 12-player Werewolf format popularized
+              across the Chinese-speaking world, tracing its evolution from classic social
+              deduction roots into a tightly balanced game of logic and persuasion.
             </p>
           </div>
 

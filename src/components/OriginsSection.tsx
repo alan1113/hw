@@ -14,9 +14,9 @@ export function OriginsSection() {
           <p className="mt-3 text-base leading-relaxed text-[#57534E]">
             While Werewolf traces its roots to the 1986 classroom game{' '}
             <em className="font-editorial italic">Mafia</em> and the 2001 European release{' '}
-            <em className="font-editorial italic">The Werewolves of Millers Hollow</em>, Taiwan’s
-            board-game and broadcast culture transformed that loose party foundation into the
-            disciplined 12-player game explored throughout this guide.
+            <em className="font-editorial italic">The Werewolves of Millers Hollow</em>, the
+            tabletop and broadcast scene across the Chinese-speaking world transformed that loose
+            party foundation into the disciplined 12-player game explored throughout this guide.
           </p>
         </div>
 

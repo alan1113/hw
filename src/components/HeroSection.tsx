@@ -32,7 +32,10 @@ export function HeroSection() {
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#57534E] sm:text-lg">
               Werewolf is a high-stakes social deduction game of hidden loyalties, midnight
               eliminations, and structured daytime debate. Originating from European party roots,
-              the modern <strong className="font-semibold text-[#1A1917]">Taiwanese 12-player format</strong>{' '}
+              the modern{' '}
+              <strong className="font-semibold text-[#1A1917]">
+                12-player format popular across the Chinese-speaking world
+              </strong>{' '}
               turns every round into a sharp courtroom battle between four hidden Werewolves, four
               Special Roles, and four Villagers.
             </p>

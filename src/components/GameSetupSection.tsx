@@ -1,5 +1,5 @@
 import { SETUP_PILLARS } from '../data/werewolfData';
-import { ShieldAlert, History } from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
 
 export function GameSetupSection() {
   return (
@@ -10,11 +10,12 @@ export function GameSetupSection() {
             02 / Setup &amp; Core Rules
           </span>
           <h2 className="font-editorial mt-2 text-3xl font-bold tracking-tight text-[#1A1917] sm:text-4xl">
-            How the Taiwanese 12-Player Table Works
+            How the 12-Player Table Works
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#57534E]">
-            Instead of freeform house rules, a standard Taiwanese Werewolf match follows four core
-            structural pillars that reward careful logic, vote tracking, and role discipline.
+            Instead of loose party house rules, the 12-player format played across the
+            Chinese-speaking world follows four core structural pillars that reward logic, vote
+            tracking, and role discipline.
           </p>
         </div>
 
@@ -34,14 +35,6 @@ export function GameSetupSection() {
                   </span>
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-[#1A1917]">{pillar.description}</p>
-              </div>
-
-              <div className="mt-5 flex items-start gap-2 rounded-xl border border-[#1A1917]/8 bg-[#FAF7F2] p-3.5">
-                <History className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]" />
-                <p className="text-xs leading-relaxed text-[#57534E]">
-                  <strong className="font-semibold text-[#1A1917]">Western Context: </strong>
-                  {pillar.backgroundNote}
-                </p>
               </div>
             </article>
           ))}
