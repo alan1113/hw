@@ -1,10 +1,10 @@
 import { ArrowRight, Users, Clock, EyeOff, MessageSquare } from 'lucide-react';
 
 const QUICK_SPECS = [
-  { icon: Users, label: 'Players', value: '8–18 (Std. 12)' },
+  { icon: Users, label: 'Players', value: '12 Standard' },
   { icon: Clock, label: 'Playtime', value: '30–60 Min' },
   { icon: EyeOff, label: 'Mechanic', value: 'Hidden Roles' },
-  { icon: MessageSquare, label: 'Core Skill', value: 'Social Deduction' },
+  { icon: MessageSquare, label: 'Core Skill', value: 'Logic & Bluffing' },
 ];
 
 export function HeroSection() {
@@ -19,7 +19,7 @@ export function HeroSection() {
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#1A1917]/15 bg-white px-3.5 py-1 shadow-xs">
               <span className="h-2 w-2 rounded-full bg-[#B91C1C]" />
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#57534E]">
-                Tabletop Guide · Social Deduction
+                Tabletop Guide · 12-Player Edition
               </span>
             </div>
 
@@ -29,12 +29,11 @@ export function HeroSection() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#57534E] sm:text-lg">
-              Known in Chinese as <strong className="font-semibold text-[#1A1917]">狼人殺 (Lángrénshā)</strong>,
-              Werewolf is a classic social deduction game of hidden loyalties, midnight
-              sabotage, and sharp daytime debate. Whether played as the freewheeling Western party
-              classic <em className="font-editorial italic">The Werewolves of Millers Hollow</em> or
-              the tightly structured <strong className="font-semibold text-[#1A1917]">12-player standard format</strong>,
-              every round pits truth against persuasion.
+              Werewolf is a high-stakes social deduction game of hidden loyalties, midnight
+              eliminations, and structured daytime debate. Originating from European party roots,
+              the modern <strong className="font-semibold text-[#1A1917]">Taiwanese 12-player format</strong>{' '}
+              turns every round into a sharp courtroom battle between four hidden Werewolves, four
+              Special Roles, and four Villagers.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -46,10 +45,10 @@ export function HeroSection() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="#traditions"
+                href="#setup"
                 className="inline-flex items-center gap-2 rounded-full border border-[#1A1917]/20 bg-white px-6 py-3 text-sm font-semibold text-[#1A1917] transition-colors hover:border-[#1A1917] hover:bg-[#F1ECE3]"
               >
-                Compare Both Editions
+                How the 12-Player Rules Work
               </a>
             </div>
 
@@ -92,7 +91,6 @@ export function HeroSection() {
                 role="img"
                 aria-label="Circular tabletop diagram showing 4 Werewolves, 4 Special Roles, and 4 Villagers seated around a central moon and sun emblem"
               >
-                {/* Outer guide ring */}
                 <circle
                   cx="180"
                   cy="160"
@@ -103,7 +101,6 @@ export function HeroSection() {
                   strokeDasharray="4 6"
                   strokeWidth="1.5"
                 />
-                {/* Center tabletop medallion */}
                 <circle cx="180" cy="160" r="64" fill="#FAF7F2" stroke="#1A1917" strokeWidth="1.5" />
                 <path
                   d="M 180 96 A 64 64 0 0 1 180 224 Z"
@@ -127,7 +124,6 @@ export function HeroSection() {
                   4 · 4 · 4 BALANCE
                 </text>
 
-                {/* 12 seats around the circle: 4 Crimson (Wolves), 4 Indigo (Gods), 4 Sage (Villagers) */}
                 {Array.from({ length: 12 }).map((_, i) => {
                   const angle = ((i * 30 - 90) * Math.PI) / 180;
                   const x = 180 + Math.cos(angle) * 116;

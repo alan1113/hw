@@ -3,11 +3,10 @@ import { Menu, X, Moon } from 'lucide-react';
 
 const NAV_LINKS = [
   { href: '#origins', label: 'Origins' },
-  { href: '#traditions', label: 'Two Editions' },
+  { href: '#setup', label: 'Setup & Rules' },
   { href: '#roles', label: 'Role Codex' },
   { href: '#flow', label: 'Game Flow' },
   { href: '#strategy', label: 'Strategy & Terms' },
-  { href: '#quiz', label: 'Quick Quiz' },
 ];
 
 export function Navbar() {
@@ -28,12 +27,12 @@ export function Navbar() {
               Werewolf
             </span>
             <span className="font-mono block text-[10px] uppercase tracking-[0.16em] text-[#57534E]">
-              Field Guide · 狼人殺
+              12-Player Field Guide
             </span>
           </div>
         </a>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}

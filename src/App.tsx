@@ -1,11 +1,10 @@
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { OriginsSection } from './components/OriginsSection';
-import { VariantsComparison } from './components/VariantsComparison';
+import { GameSetupSection } from './components/GameSetupSection';
 import { RoleCodex } from './components/RoleCodex';
 import { GameFlowSimulator } from './components/GameFlowSimulator';
 import { StrategyAndGlossary } from './components/StrategyAndGlossary';
-import { DeductionQuiz } from './components/DeductionQuiz';
 import { Footer } from './components/Footer';
 
 export function App() {
@@ -15,11 +14,10 @@ export function App() {
       <main>
         <HeroSection />
         <OriginsSection />
-        <VariantsComparison />
+        <GameSetupSection />
         <RoleCodex />
         <GameFlowSimulator />
         <StrategyAndGlossary />
-        <DeductionQuiz />
       </main>
       <Footer />
     </div>

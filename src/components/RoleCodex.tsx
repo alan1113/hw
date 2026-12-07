@@ -1,16 +1,16 @@
 import { useMemo, useState } from 'react';
-import { ROLES, type EditionTag, type Faction, type RoleProfile } from '../data/werewolfData';
+import { ROLES, type Faction, type RoleProfile } from '../data/werewolfData';
 import { RoleIcon } from './RoleIcon';
 import { Lightbulb, AlertTriangle, Clock3 } from 'lucide-react';
 
-type FilterOption = 'all' | 'both' | 'standard-12' | 'western' | 'werewolf';
+type FilterOption = 'all' | 'special' | 'village' | 'werewolf' | 'neutral';
 
 const FILTER_TABS: { id: FilterOption; label: string }[] = [
-  { id: 'all', label: 'All Roles (10)' },
-  { id: 'both', label: 'Shared Core' },
-  { id: 'standard-12', label: '12-Player Exclusive' },
-  { id: 'western', label: 'Western Exclusive' },
-  { id: 'werewolf', label: 'Werewolf Pack' },
+  { id: 'all', label: 'All Roles (8)' },
+  { id: 'special', label: 'Special Roles (5)' },
+  { id: 'village', label: 'Villagers' },
+  { id: 'werewolf', label: 'Werewolves' },
+  { id: 'neutral', label: 'Public Title' },
 ];
 
 const FACTION_STYLES: Record<
@@ -39,15 +39,9 @@ const FACTION_STYLES: Record<
     badge: 'bg-[#B45309]/10 text-[#B45309]',
     border: 'border-[#B45309]/25',
     iconBg: 'bg-[#B45309] text-white',
-    label: 'Special / Overlay',
+    label: 'Public Badge',
   },
 };
-
-function editionLabel(edition: EditionTag): string {
-  if (edition === 'both') return 'Both Editions';
-  if (edition === 'standard-12') return '12-Player Standard';
-  return 'Western Classic';
-}
 
 export function RoleCodex() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>('all');
@@ -56,8 +50,7 @@ export function RoleCodex() {
   const filteredRoles = useMemo(() => {
     return ROLES.filter((role) => {
       if (activeFilter === 'all') return true;
-      if (activeFilter === 'werewolf') return role.faction === 'werewolf';
-      return role.edition === activeFilter;
+      return role.faction === activeFilter;
     });
   }, [activeFilter]);
 
@@ -75,11 +68,11 @@ export function RoleCodex() {
               03 / Character Dossier
             </span>
             <h2 className="font-editorial mt-2 text-3xl font-bold tracking-tight text-[#1A1917] sm:text-4xl">
-              The Role Codex
+              The 12-Player Role Codex
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#57534E]">
-              Select any character card below to inspect their night abilities, edition availability,
-              and tactical tips for surviving the table.
+              Explore the standard 12-player roster—typically played with Seer, Witch, Hunter, and
+              either Guard or Idiot—plus the elected Sheriff badge.
             </p>
           </div>
 
@@ -92,11 +85,9 @@ export function RoleCodex() {
                 aria-selected={activeFilter === tab.id}
                 onClick={() => {
                   setActiveFilter(tab.id);
-                  const firstMatch = ROLES.find((role) => {
-                    if (tab.id === 'all') return true;
-                    if (tab.id === 'werewolf') return role.faction === 'werewolf';
-                    return role.edition === tab.id;
-                  });
+                  const firstMatch = ROLES.find((role) =>
+                    tab.id === 'all' ? true : role.faction === tab.id,
+                  );
                   if (firstMatch) setSelectedRoleId(firstMatch.id);
                 }}
                 className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
@@ -141,23 +132,18 @@ export function RoleCodex() {
                             {role.name}
                           </h3>
                           <span className="font-mono text-[11px] text-[#57534E]">
-                            {role.chineseName}
+                            {role.slotType}
                           </span>
                         </div>
                       </div>
                       <span
-                        className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${style.badge}`}
+                        className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${style.badge}`}
                       >
                         {style.label}
                       </span>
                     </div>
 
                     <p className="mt-3 text-sm leading-snug text-[#57534E]">{role.tagline}</p>
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between border-t border-[#1A1917]/8 pt-2.5 font-mono text-[10px] text-[#57534E]">
-                    <span>{editionLabel(role.edition)}</span>
-                    <span>{role.countIn12}</span>
                   </div>
                 </button>
               );
@@ -177,16 +163,11 @@ export function RoleCodex() {
                     <RoleIcon roleId={activeRole.id} className="h-6 w-6" />
                   </span>
                   <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-editorial text-2xl font-bold text-[#1A1917]">
-                        {activeRole.name}
-                      </h3>
-                      <span className="font-mono text-sm text-[#57534E]">
-                        ({activeRole.chineseName})
-                      </span>
-                    </div>
+                    <h3 className="font-editorial text-2xl font-bold text-[#1A1917]">
+                      {activeRole.name}
+                    </h3>
                     <p className="mt-0.5 font-mono text-xs text-[#57534E]">
-                      {editionLabel(activeRole.edition)} · {activeRole.countIn12}
+                      {activeRole.slotType}
                     </p>
                   </div>
                 </div>

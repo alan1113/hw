@@ -6,8 +6,6 @@ import {
   Smile,
   Users,
   MoonStar,
-  Heart,
-  Sparkles,
   Award,
 } from 'lucide-react';
 
@@ -32,10 +30,6 @@ export function RoleIcon({ roleId, className = 'h-5 w-5' }: RoleIconProps) {
       return <Users className={className} />;
     case 'werewolf':
       return <MoonStar className={className} />;
-    case 'cupid':
-      return <Heart className={className} />;
-    case 'little-girl':
-      return <Sparkles className={className} />;
     case 'sheriff':
       return <Award className={className} />;
     default:

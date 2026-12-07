@@ -9,7 +9,7 @@ const BADGE_CLASSES = {
 
 export function StrategyAndGlossary() {
   return (
-    <section id="strategy" className="border-b border-[#1A1917]/12 bg-white py-16 sm:py-20">
+    <section id="strategy" className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Glossary */}
@@ -24,8 +24,8 @@ export function StrategyAndGlossary() {
               </h2>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-[#57534E]">
-              Many iconic Werewolf expressions come directly from competitive Chinese tables—here is
-              what players mean when you hear them translated into English.
+              Experienced 12-player tables rely on shared shorthand to summarize night checks,
+              saves, and deceptive plays quickly during timed speeches.
             </p>
 
             <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
@@ -34,11 +34,9 @@ export function StrategyAndGlossary() {
                   key={item.term}
                   className="rounded-xl border border-[#1A1917]/12 bg-[#FAF7F2] p-4"
                 >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-editorial text-lg font-bold text-[#1A1917]">{item.term}</h3>
-                  </div>
+                  <h3 className="font-editorial text-lg font-bold text-[#1A1917]">{item.term}</h3>
                   <span className="font-mono block text-[11px] font-medium text-[#B45309]">
-                    {item.originTerm}
+                    {item.category}
                   </span>
                   <p className="mt-2 text-xs leading-relaxed text-[#1A1917]">{item.definition}</p>
                   <p className="mt-2 border-t border-[#1A1917]/10 pt-2 text-[11px] italic text-[#57534E]">
@@ -62,7 +60,7 @@ export function StrategyAndGlossary() {
             </div>
             <p className="mt-3 text-sm leading-relaxed text-[#57534E]">
               Whether you draw a humble Villager card or wake up beneath the full moon, strong
-              fundamentals matter more than dramatic acting.
+              fundamentals matter far more than theatrical acting.
             </p>
 
             <div className="mt-6 space-y-4">

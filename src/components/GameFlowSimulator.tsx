@@ -18,8 +18,9 @@ export function GameFlowSimulator() {
             How a Complete Night &amp; Day Unfolds
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#57534E]">
-            Step through a full round from midnight to dusk. Notice how the Moderator guides hidden
-            actions in strict order before sunlight turns the table into an open courtroom.
+            Step through a full 12-player round from midnight to dusk. Watch how the Moderator
+            coordinates secret night actions in fixed sequence before sunlight turns the circle into
+            a structured debate.
           </p>
         </div>
 
@@ -55,14 +56,9 @@ export function GameFlowSimulator() {
                   </span>
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#57534E]">
-                        {step.stepNumber}
-                      </span>
-                      <span className="font-mono text-[10px] text-[#B45309]">
-                        {step.editionBadge}
-                      </span>
-                    </div>
+                    <span className="font-mono block text-[10px] font-semibold uppercase tracking-wider text-[#57534E]">
+                      {step.stepNumber}
+                    </span>
                     <p className="truncate text-sm font-semibold text-[#1A1917]">{step.title}</p>
                   </div>
                 </button>
@@ -87,7 +83,7 @@ export function GameFlowSimulator() {
                   </span>
 
                   <span className="rounded-full border border-[#1A1917]/15 bg-[#FAF7F2] px-3 py-1 font-mono text-[11px] font-medium text-[#57534E]">
-                    {currentStep.editionBadge}
+                    12-Player Sequence
                   </span>
                 </div>
 

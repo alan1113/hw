@@ -22,10 +22,9 @@ export function Footer() {
               <span className="font-editorial text-lg font-bold">Werewolf Field Guide</span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-white/70">
-              An English tabletop introduction exploring the origins, roles, and dual traditions
-              of Werewolf (狼人殺)—from{' '}
-              <em className="italic">The Werewolves of Millers Hollow</em> to the 12-player
-              competitive standard.
+              An English tabletop introduction focused on the 12-player Taiwanese format of
+              Werewolf, tracing its evolution from classic social deduction roots into a tightly
+              balanced game of logic and persuasion.
             </p>
           </div>
 
@@ -34,8 +33,12 @@ export function Footer() {
               References
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-white/80">
-              <li>Dimitry Davidoff — <em>Mafia</em> (1986)</li>
-              <li>Andrew Plotkin — <em>Werewolf</em> (1997)</li>
+              <li>
+                Dimitry Davidoff — <em>Mafia</em> (1986)
+              </li>
+              <li>
+                Andrew Plotkin — <em>Werewolf</em> (1997)
+              </li>
               <li>
                 P. des Pallières &amp; H. Marly — <em>The Werewolves of Millers Hollow</em> (2001)
               </li>
@@ -67,7 +70,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col items-center justify-between gap-4 text-xs text-white/55 sm:flex-row">
           <p className="font-mono">
-            Werewolf (狼人殺) English Editorial Guide · Built with React &amp; Tailwind CSS
+            Werewolf 12-Player English Editorial Guide · Built with React &amp; Tailwind CSS
           </p>
           <a
             href="#top"
