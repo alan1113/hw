@@ -77,7 +77,8 @@ const DECK_CARDS: DeckCard[] = [
     countTag: '×4',
     archetype: 'Predator',
     factionLabel: 'Werewolf Pack',
-    summary: 'Hunts one victim each night with three packmates and deceives the table by day.',
+    summary:
+      'Hunts one victim each night with three packmates (one may be the Wolf King) and deceives the table by day.',
     accentHex: '#B91C1C',
     tintBg: 'bg-[#FDF4F4]',
     borderClass: 'border-[#B91C1C]/40',
@@ -197,7 +198,7 @@ export function HeroCardFan() {
             href="#roles"
             className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#1A1917] underline decoration-[#1A1917]/30 underline-offset-4 transition-colors hover:text-[#B91C1C]"
           >
-            All 9 Roles
+            All 8 Roles
             <ArrowDownRight className="h-3.5 w-3.5" />
           </a>
         </div>

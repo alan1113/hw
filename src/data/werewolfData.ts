@@ -107,6 +107,10 @@ export interface RoleProfile {
   wakesAtNight: string;
   proTip: string;
   pitfall: string;
+  variantNote?: {
+    title: string;
+    summary: string;
+  };
 }
 
 export const ROLES: RoleProfile[] = [
@@ -210,33 +214,22 @@ export const ROLES: RoleProfile[] = [
     id: 'werewolf',
     name: 'Werewolf',
     faction: 'werewolf',
-    slotType: 'Werewolf Pack (3–4 per game)',
-    tagline: 'Predators by moonlight, model citizens by noon.',
+    slotType: 'Werewolf Pack (4 per game)',
+    tagline: 'Predators by moonlight, model citizens by noon—often led by a Wolf King.',
     summary:
-      'All four Werewolves recognize each other on Night 1. Together they eliminate one target each night, then spend the day weaving alibis, impersonating the Seer, and framing Villagers.',
+      'All four Werewolves recognize each other on Night 1. Together they eliminate one target each night, then spend the day weaving alibis, impersonating the Seer, and framing Villagers. In Wolf King boards, one of the four wolves gains a deadly counter-strike upon exile.',
     ability:
       'Mutually eliminate one player each night. During daytime speeches, any Werewolf may also "Self-Destruct" by flipping their card to immediately end the day and force nightfall.',
     wakesAtNight: 'Every night (2nd to wake, with packmates)',
     proTip:
-      'Have one packmate contest the Seer claim while the rest blend in as thoughtful Villagers—or occasionally vote out a doomed teammate to earn unbreakable trust.',
+      'Have one packmate contest the Seer claim while the rest blend in as thoughtful Villagers—or, if you are the Wolf King, bait the village vote so your final strike removes a confirmed Special Role.',
     pitfall:
-      'All four Werewolves defending the same suspect or echoing identical arguments makes the pack easy to trace once a single wolf is caught.',
-  },
-  {
-    id: 'wolf-king',
-    name: 'Wolf King',
-    faction: 'werewolf',
-    slotType: 'Wolf Pack Variant (1 of 4 Wolves)',
-    tagline: 'A deadly pack leader who drags down an enemy upon exile.',
-    summary:
-      'In Wolf King boards, one of the four Werewolves is upgraded to the Wolf King. While hunting alongside the pack at night, the Wolf King gains a feared counter-strike if exiled by the village.',
-    ability:
-      'Hunts with the pack each night. When eliminated by a daytime exile vote (or Hunter’s shot), the Wolf King may immediately eliminate one living player—except if poisoned by the Witch or using Self-Destruct.',
-    wakesAtNight: 'Every night (2nd to wake, with packmates)',
-    proTip:
-      'Play boldly or bluff as a Special Role: if the village votes you out, your retaliatory strike can finish off a confirmed Seer or Witch to accelerate Side Elimination.',
-    pitfall:
-      'Self-Destructing forfeits your counter-strike completely, and drawing suspicion from the Witch early risks getting silently poisoned at night without firing back.',
+      'All four Werewolves defending the same suspect or echoing identical arguments makes the pack easy to trace—and Self-Destructing as the Wolf King forfeits your counter-strike.',
+    variantNote: {
+      title: 'Wolf King (1 of 4 Wolves)',
+      summary:
+        'When the Wolf King is in play, being exiled by daytime vote (or shot by the Hunter) allows the Wolf King to immediately drag down one living player. This counter-strike is disabled if killed by the Witch’s Poison or after Self-Destructing.',
+    },
   },
   {
     id: 'sheriff',
