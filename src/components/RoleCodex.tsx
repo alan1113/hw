@@ -6,10 +6,10 @@ import { Lightbulb, AlertTriangle, Clock3 } from 'lucide-react';
 type FilterOption = 'all' | 'special' | 'village' | 'werewolf' | 'neutral';
 
 const FILTER_TABS: { id: FilterOption; label: string }[] = [
-  { id: 'all', label: 'All Roles (8)' },
+  { id: 'all', label: 'All Roles (9)' },
   { id: 'special', label: 'Special Roles (5)' },
   { id: 'village', label: 'Villagers' },
-  { id: 'werewolf', label: 'Werewolves' },
+  { id: 'werewolf', label: 'Werewolves (2)' },
   { id: 'neutral', label: 'Public Title' },
 ];
 
@@ -72,7 +72,7 @@ export function RoleCodex() {
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#57534E]">
               Explore the standard 12-player roster—typically played with Seer, Witch, Hunter, and
-              either Guard or Idiot—plus the elected Sheriff badge.
+              either Guard or Idiot, plus optional Wolf King boards—and the elected Sheriff badge.
             </p>
           </div>
 

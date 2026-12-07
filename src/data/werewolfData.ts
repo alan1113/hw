@@ -74,7 +74,7 @@ export const SETUP_PILLARS: SetupPillar[] = [
     title: 'Fixed 4-4-4 Faction Balance',
     tag: '12 Players',
     description:
-      'Every standard match seats exactly 12 players: 4 Werewolves, 4 Special Roles (Seer, Witch, Hunter, plus either Guard or Idiot), and 4 ordinary Villagers—guaranteeing consistent mathematical balance from the start.',
+      'Every standard match seats exactly 12 players: 4 Werewolves (sometimes including a Wolf King), 4 Special Roles (Seer, Witch, Hunter, plus either Guard or Idiot), and 4 ordinary Villagers—guaranteeing consistent mathematical balance from the start.',
   },
   {
     title: 'Side Elimination Victory',
@@ -210,7 +210,7 @@ export const ROLES: RoleProfile[] = [
     id: 'werewolf',
     name: 'Werewolf',
     faction: 'werewolf',
-    slotType: 'Werewolf Pack (4 per game)',
+    slotType: 'Werewolf Pack (3–4 per game)',
     tagline: 'Predators by moonlight, model citizens by noon.',
     summary:
       'All four Werewolves recognize each other on Night 1. Together they eliminate one target each night, then spend the day weaving alibis, impersonating the Seer, and framing Villagers.',
@@ -221,6 +221,22 @@ export const ROLES: RoleProfile[] = [
       'Have one packmate contest the Seer claim while the rest blend in as thoughtful Villagers—or occasionally vote out a doomed teammate to earn unbreakable trust.',
     pitfall:
       'All four Werewolves defending the same suspect or echoing identical arguments makes the pack easy to trace once a single wolf is caught.',
+  },
+  {
+    id: 'wolf-king',
+    name: 'Wolf King',
+    faction: 'werewolf',
+    slotType: 'Wolf Pack Variant (1 of 4 Wolves)',
+    tagline: 'A deadly pack leader who drags down an enemy upon exile.',
+    summary:
+      'In Wolf King boards, one of the four Werewolves is upgraded to the Wolf King. While hunting alongside the pack at night, the Wolf King gains a feared counter-strike if exiled by the village.',
+    ability:
+      'Hunts with the pack each night. When eliminated by a daytime exile vote (or Hunter’s shot), the Wolf King may immediately eliminate one living player—except if poisoned by the Witch or using Self-Destruct.',
+    wakesAtNight: 'Every night (2nd to wake, with packmates)',
+    proTip:
+      'Play boldly or bluff as a Special Role: if the village votes you out, your retaliatory strike can finish off a confirmed Seer or Witch to accelerate Side Elimination.',
+    pitfall:
+      'Self-Destructing forfeits your counter-strike completely, and drawing suspicion from the Witch early risks getting silently poisoned at night without firing back.',
   },
   {
     id: 'sheriff',
@@ -345,10 +361,10 @@ export const GAME_PHASES: GameStep[] = [
     phase: 'day',
     stepNumber: 'D-04',
     title: 'Public Vote, Exile & Victory Check',
-    activeRoles: ['All Living Voters', 'Sheriff / Idiot / Hunter'],
+    activeRoles: ['All Living Voters', 'Sheriff / Idiot / Hunter / Wolf King'],
     moderatorLine: '"Everyone, cast your vote on three: one, two, three!"',
     explanation:
-      'The player receiving the most votes (including the Sheriff’s 1.5× ballot) is exiled and gives Last Words. The Moderator then checks Side Elimination conditions before night returns.',
+      'The player receiving the most votes (including the Sheriff’s 1.5× ballot) is exiled and gives Last Words. If a Hunter or Wolf King is voted out, they may immediately trigger their final elimination shot before the Moderator checks Side Elimination.',
     ruleNote:
       'If a tie persists after a runoff speech between tied candidates, no one is exiled and night resumes immediately.',
   },
