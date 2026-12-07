@@ -80,28 +80,19 @@ export function HeroSection() {
           {/* Editorial signature role deck showcase */}
           <div className="lg:col-span-5">
             <div className="relative rounded-2xl border border-[#1A1917]/15 bg-white p-6 shadow-[6px_6px_0px_0px_rgba(26,25,23,0.08)]">
-              <div className="mb-3 flex items-center justify-between border-b border-[#1A1917]/10 pb-3">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-[#57534E]">
-                  Fig. 01 · Signature Deck
-                </span>
-                <span className="rounded-md bg-[#F1ECE3] px-2 py-0.5 font-mono text-[11px] font-medium text-[#1A1917]">
-                  Hover or Tap a Card
-                </span>
-              </div>
-
               <HeroCardFan />
 
               <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[#1A1917]/10 pt-4 text-center">
                 <div className="rounded-lg bg-[#B91C1C]/8 px-2 py-2">
-                  <span className="font-mono block text-xs font-bold text-[#B91C1C]">4 W</span>
+                  <span className="font-mono block text-xs font-bold text-[#B91C1C]">4</span>
                   <span className="text-[11px] font-medium text-[#57534E]">Werewolves</span>
                 </div>
                 <div className="rounded-lg bg-[#4338CA]/8 px-2 py-2">
-                  <span className="font-mono block text-xs font-bold text-[#4338CA]">4 S</span>
+                  <span className="font-mono block text-xs font-bold text-[#4338CA]">4</span>
                   <span className="text-[11px] font-medium text-[#57534E]">Special Roles</span>
                 </div>
                 <div className="rounded-lg bg-[#15803D]/8 px-2 py-2">
-                  <span className="font-mono block text-xs font-bold text-[#15803D]">4 V</span>
+                  <span className="font-mono block text-xs font-bold text-[#15803D]">4</span>
                   <span className="text-[11px] font-medium text-[#57534E]">Villagers</span>
                 </div>
               </div>
