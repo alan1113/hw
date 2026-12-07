@@ -104,9 +104,9 @@ export function HeroSection() {
                   strokeWidth="1.5"
                 />
                 {/* Center tabletop medallion */}
-                <circle cx="180" cy="160" r="56" fill="#FAF7F2" stroke="#1A1917" strokeWidth="1.5" />
+                <circle cx="180" cy="160" r="64" fill="#FAF7F2" stroke="#1A1917" strokeWidth="1.5" />
                 <path
-                  d="M 180 104 A 56 56 0 0 1 180 216 Z"
+                  d="M 180 96 A 64 64 0 0 1 180 224 Z"
                   fill="#1A1917"
                   fillOpacity="0.06"
                 />
@@ -120,9 +120,9 @@ export function HeroSection() {
                 </text>
                 <text
                   x="180"
-                  y="171"
+                  y="172"
                   textAnchor="middle"
-                  className="fill-[#57534E] font-mono text-[9px] tracking-widest"
+                  className="fill-[#57534E] font-mono text-[8px] tracking-wider"
                 >
                   4 · 4 · 4 BALANCE
                 </text>
