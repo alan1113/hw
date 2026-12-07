@@ -1,4 +1,5 @@
 import { ArrowRight, Users, Clock, EyeOff, MessageSquare } from 'lucide-react';
+import { HeroCardFan } from './HeroCardFan';
 
 const QUICK_SPECS = [
   { icon: Users, label: 'Players', value: '12 Standard' },
@@ -73,97 +74,19 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Editorial tabletop diagram card */}
+          {/* Editorial signature role deck showcase */}
           <div className="lg:col-span-5">
             <div className="relative rounded-2xl border border-[#1A1917]/15 bg-white p-6 shadow-[6px_6px_0px_0px_rgba(26,25,23,0.08)]">
-              <div className="mb-4 flex items-center justify-between border-b border-[#1A1917]/10 pb-3">
+              <div className="mb-3 flex items-center justify-between border-b border-[#1A1917]/10 pb-3">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-[#57534E]">
-                  Fig. 01 · Asymmetry at the Table
+                  Fig. 01 · Signature Deck
                 </span>
                 <span className="rounded-md bg-[#F1ECE3] px-2 py-0.5 font-mono text-[11px] font-medium text-[#1A1917]">
-                  12-Seat Circle
+                  Hover or Tap a Card
                 </span>
               </div>
 
-              <svg
-                viewBox="0 0 360 320"
-                className="mx-auto w-full max-w-[330px]"
-                role="img"
-                aria-label="Circular tabletop diagram showing 4 Werewolves, 4 Special Roles, and 4 Villagers seated around a central moon and sun emblem"
-              >
-                <circle
-                  cx="180"
-                  cy="160"
-                  r="116"
-                  fill="none"
-                  stroke="#1A1917"
-                  strokeOpacity="0.12"
-                  strokeDasharray="4 6"
-                  strokeWidth="1.5"
-                />
-                <circle cx="180" cy="160" r="64" fill="#FAF7F2" stroke="#1A1917" strokeWidth="1.5" />
-                <path
-                  d="M 180 96 A 64 64 0 0 1 180 224 Z"
-                  fill="#1A1917"
-                  fillOpacity="0.06"
-                />
-                <text
-                  x="180"
-                  y="153"
-                  textAnchor="middle"
-                  className="fill-[#1A1917] font-serif text-[13px] font-bold"
-                >
-                  DAY &amp; NIGHT
-                </text>
-                <text
-                  x="180"
-                  y="172"
-                  textAnchor="middle"
-                  className="fill-[#57534E] font-mono text-[8px] tracking-wider"
-                >
-                  4 · 4 · 4 BALANCE
-                </text>
-
-                {Array.from({ length: 12 }).map((_, i) => {
-                  const angle = ((i * 30 - 90) * Math.PI) / 180;
-                  const x = 180 + Math.cos(angle) * 116;
-                  const y = 160 + Math.sin(angle) * 116;
-                  const color =
-                    i % 3 === 0 ? '#B91C1C' : i % 3 === 1 ? '#4338CA' : '#15803D';
-                  const tag = i % 3 === 0 ? 'W' : i % 3 === 1 ? 'S' : 'V';
-
-                  return (
-                    <g key={i}>
-                      <line
-                        x1="180"
-                        y1="160"
-                        x2={x}
-                        y2={y}
-                        stroke={color}
-                        strokeOpacity="0.18"
-                        strokeWidth="1"
-                      />
-                      <circle
-                        cx={x}
-                        cy={y}
-                        r="16"
-                        fill="#FFFFFF"
-                        stroke={color}
-                        strokeWidth="2.2"
-                      />
-                      <text
-                        x={x}
-                        y={y + 4}
-                        textAnchor="middle"
-                        fill={color}
-                        className="font-mono text-[10px] font-bold"
-                      >
-                        {tag}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
+              <HeroCardFan />
 
               <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[#1A1917]/10 pt-4 text-center">
                 <div className="rounded-lg bg-[#B91C1C]/8 px-2 py-2">
