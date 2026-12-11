@@ -32,7 +32,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     subtitle: 'Dimitry Davidoff',
     location: 'Moscow State University',
     description:
-      'Psychology student Dimitry Davidoff created Mafia as a live classroom experiment modeling a classic asymmetry: an informed minority trying to survive among an uninformed majority.',
+      'Established the core two-phase loop: an informed minority secretly eliminates one player each night, while an uninformed majority debates freely and votes out suspects by day until total elimination.',
   },
   {
     year: '1997',
@@ -40,7 +40,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     subtitle: 'Andrew Plotkin',
     location: 'United States',
     description:
-      'Game designer Andrew Plotkin replaced the Mafia premise with a folkloric village haunted by hidden werewolves, giving the social deduction genre its iconic night-and-day setting.',
+      'Standardized the Moderator-guided night sequence beyond basic Mafia, introducing early specialized night checks (such as the Seer) that gave the majority concrete clues to verify during daytime debate.',
   },
   {
     year: '2001',
@@ -48,7 +48,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     subtitle: 'P. des Pallières & H. Marly',
     location: 'France',
     description:
-      'The original European tabletop card edition introduced classic roles such as the Seer, Witch, and Hunter with flexible party sizes, freeform chatter, and total-elimination win rules.',
+      'Expanded the roster with modular special cards (Witch, Hunter, Cupid) for flexible party sizes, pairing freeform open discussion and revealed dead cards with a total-elimination win condition.',
   },
   {
     year: '2010s+',
@@ -56,7 +56,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     subtitle: 'Competitive Table & Broadcast Format',
     location: 'Chinese-Speaking World',
     description:
-      'Building on those European roots, tabletop clubs and variety shows across the Chinese-speaking world refined Werewolf into a tightly balanced 12-player format featuring fixed 4-4-4 factions, Sheriff elections, and structured deductive logic.',
+      'Replaced flexible party rules with fixed 4-4-4 factions, hidden dead roles, and Side Elimination—adding sequential timed speeches, a Day 1 Sheriff Election (1.5× vote), and Wolf Self-Destruct.',
   },
 ];
 
