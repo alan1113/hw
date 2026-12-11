@@ -17,9 +17,9 @@ export function HeroSection() {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#1A1917]/15 bg-white px-3.5 py-1 shadow-xs">
-              <span className="h-2 w-2 rounded-full bg-[#B91C1C]" />
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#57534E]">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#1A1917]/15 bg-white px-3.5 py-1.5 shadow-xs">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#B91C1C]" />
+              <span className="font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.16em] text-[#57534E]">
                 Tabletop Guide · 12-Player Edition
               </span>
             </div>
@@ -43,10 +43,10 @@ export function HeroSection() {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
                 href="#roles"
-                className="inline-flex items-center gap-2 rounded-full bg-[#1A1917] px-6 py-3 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#B91C1C]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1A1917] px-6 py-3 text-sm font-semibold leading-none text-[#FAF7F2] transition-colors hover:bg-[#B91C1C]"
               >
-                Explore the Roles
-                <ArrowRight className="h-4 w-4" />
+                <span>Explore the Roles</span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </a>
               <a
                 href="#setup"
@@ -65,8 +65,8 @@ export function HeroSection() {
                     className="rounded-xl border border-[#1A1917]/10 bg-white/90 p-3.5 shadow-xs"
                   >
                     <div className="flex items-center gap-1.5 text-[#57534E]">
-                      <Icon className="h-3.5 w-3.5 text-[#B45309]" />
-                      <span className="font-mono text-[10px] uppercase tracking-wider">
+                      <Icon className="h-3.5 w-3.5 shrink-0 text-[#B45309]" />
+                      <span className="font-mono text-[10px] uppercase leading-none tracking-wider">
                         {spec.label}
                       </span>
                     </div>

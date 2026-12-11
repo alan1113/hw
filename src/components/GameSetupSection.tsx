@@ -45,8 +45,8 @@ export function GameSetupSection() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
               <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
-                <ShieldAlert className="h-4 w-4" />
-                Win Condition · Side Elimination Rule
+                <ShieldAlert className="h-4 w-4 shrink-0" />
+                <span className="leading-none">Win Condition · Side Elimination Rule</span>
               </div>
               <h3 className="font-editorial mt-2 text-2xl font-bold text-[#1A1917]">
                 Eliminate All Wolves — or Wipe Out One Good Side

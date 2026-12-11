@@ -4,7 +4,7 @@ import { Menu, X, Moon } from 'lucide-react';
 const NAV_LINKS = [
   { href: '#origins', label: 'Origins' },
   { href: '#setup', label: 'Setup & Rules' },
-  { href: '#roles', label: 'Role Codex' },
+  { href: '#roles', label: 'Role Directory' },
   { href: '#flow', label: 'Game Flow' },
   { href: '#strategy', label: 'Strategy & Terms' },
 ];

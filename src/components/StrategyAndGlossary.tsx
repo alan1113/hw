@@ -17,9 +17,11 @@ export function StrategyAndGlossary() {
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">
               05 / Table Vocabulary
             </span>
-            <div className="mt-2 flex items-center gap-2.5">
-              <BookOpen className="h-6 w-6 text-[#1A1917]" />
-              <h2 className="font-editorial text-3xl font-bold tracking-tight text-[#1A1917]">
+            <div className="mt-2 flex items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#1A1917]/12 bg-[#FAF7F2] text-[#1A1917]">
+                <BookOpen className="h-4.5 w-4.5" />
+              </span>
+              <h2 className="font-editorial text-3xl font-bold leading-tight tracking-tight text-[#1A1917]">
                 Essential Werewolf Terms
               </h2>
             </div>
@@ -52,9 +54,11 @@ export function StrategyAndGlossary() {
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">
               06 / Beginner Playbook
             </span>
-            <div className="mt-2 flex items-center gap-2.5">
-              <Compass className="h-6 w-6 text-[#1A1917]" />
-              <h2 className="font-editorial text-3xl font-bold tracking-tight text-[#1A1917]">
+            <div className="mt-2 flex items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#1A1917]/12 bg-[#FAF7F2] text-[#1A1917]">
+                <Compass className="h-4.5 w-4.5" />
+              </span>
+              <h2 className="font-editorial text-3xl font-bold leading-tight tracking-tight text-[#1A1917]">
                 Winning by Faction
               </h2>
             </div>
@@ -83,7 +87,7 @@ export function StrategyAndGlossary() {
                         key={bullet}
                         className="flex items-start gap-2.5 text-sm leading-relaxed text-[#57534E]"
                       >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A1917]" />
+                        <span className="mt-[8.5px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A1917]" />
                         <span>{bullet}</span>
                       </li>
                     ))}

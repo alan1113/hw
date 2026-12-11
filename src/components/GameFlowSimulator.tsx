@@ -72,14 +72,20 @@ export function GameFlowSimulator() {
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1A1917]/10 pb-4">
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-semibold ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-xs font-semibold leading-none ${
                       isNight
                         ? 'bg-[#1A1917] text-[#FAF7F2]'
                         : 'bg-[#B45309]/12 text-[#B45309]'
                     }`}
                   >
-                    {isNight ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
-                    {isNight ? 'Night Phase' : 'Day Phase'} · {currentStep.stepNumber}
+                    {isNight ? (
+                      <Moon className="h-3.5 w-3.5 shrink-0" />
+                    ) : (
+                      <Sun className="h-3.5 w-3.5 shrink-0" />
+                    )}
+                    <span>
+                      {isNight ? 'Night Phase' : 'Day Phase'} · {currentStep.stepNumber}
+                    </span>
                   </span>
 
                   <span className="rounded-full border border-[#1A1917]/15 bg-[#FAF7F2] px-3 py-1 font-mono text-[11px] font-medium text-[#57534E]">
@@ -93,9 +99,9 @@ export function GameFlowSimulator() {
 
                 {/* Moderator callout */}
                 <div className="mt-5 rounded-xl border border-[#1A1917]/12 bg-[#FAF7F2] p-4">
-                  <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
-                    <Volume2 className="h-3.5 w-3.5 text-[#B91C1C]" />
-                    Moderator Narration
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
+                    <Volume2 className="h-3.5 w-3.5 shrink-0 text-[#B91C1C]" />
+                    <span className="leading-none">Moderator Narration</span>
                   </div>
                   <p className="font-editorial mt-1.5 text-base italic text-[#1A1917]">
                     {currentStep.moderatorLine}
@@ -120,16 +126,14 @@ export function GameFlowSimulator() {
                   ))}
                 </div>
 
-                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#4338CA]/20 bg-[#F8F8FD] p-4">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#4338CA]" />
-                  <div>
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#4338CA]">
-                      Rule Nuance
-                    </span>
-                    <p className="mt-0.5 text-sm leading-relaxed text-[#1A1917]">
-                      {currentStep.ruleNote}
-                    </p>
+                <div className="mt-5 rounded-xl border border-[#4338CA]/20 bg-[#F8F8FD] p-4">
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4338CA]">
+                    <Info className="h-3.5 w-3.5 shrink-0" />
+                    <span className="leading-none">Rule Detail</span>
                   </div>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#1A1917]">
+                    {currentStep.ruleNote}
+                  </p>
                 </div>
               </div>
 
@@ -138,10 +142,10 @@ export function GameFlowSimulator() {
                   type="button"
                   onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
                   disabled={stepIndex === 0}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#1A1917]/20 px-4 py-2 text-xs font-semibold text-[#1A1917] transition-colors hover:bg-[#F1ECE3] disabled:cursor-not-allowed disabled:opacity-35"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#1A1917]/20 px-4 py-2 text-xs font-semibold leading-none text-[#1A1917] transition-colors hover:bg-[#F1ECE3] disabled:cursor-not-allowed disabled:opacity-35"
                 >
-                  <ChevronLeft className="h-4 w-4" />
-                  Previous Step
+                  <ChevronLeft className="h-4 w-4 shrink-0" />
+                  <span>Previous Step</span>
                 </button>
 
                 <span className="font-mono text-xs text-[#57534E]">
@@ -154,10 +158,10 @@ export function GameFlowSimulator() {
                     setStepIndex((prev) => Math.min(GAME_PHASES.length - 1, prev + 1))
                   }
                   disabled={stepIndex === GAME_PHASES.length - 1}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1A1917] px-4 py-2 text-xs font-semibold text-[#FAF7F2] transition-colors hover:bg-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-35"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1A1917] px-4 py-2 text-xs font-semibold leading-none text-[#FAF7F2] transition-colors hover:bg-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-35"
                 >
-                  Next Step
-                  <ChevronRight className="h-4 w-4" />
+                  <span>Next Step</span>
+                  <ChevronRight className="h-4 w-4 shrink-0" />
                 </button>
               </div>
             </div>

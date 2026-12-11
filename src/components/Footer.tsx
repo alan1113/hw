@@ -74,10 +74,10 @@ export function Footer() {
           </p>
           <a
             href="#top"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 font-mono text-xs text-white/85 transition-colors hover:bg-white hover:text-[#1A1917]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 font-mono text-xs leading-none text-white/85 transition-colors hover:bg-white hover:text-[#1A1917]"
           >
-            Back to Top
-            <ArrowUp className="h-3.5 w-3.5" />
+            <span>Back to Top</span>
+            <ArrowUp className="h-3.5 w-3.5 shrink-0" />
           </a>
         </div>
       </div>

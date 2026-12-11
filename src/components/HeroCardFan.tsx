@@ -196,10 +196,10 @@ export function HeroCardFan() {
           </div>
           <a
             href="#roles"
-            className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#1A1917] underline decoration-[#1A1917]/30 underline-offset-4 transition-colors hover:text-[#B91C1C]"
+            className="inline-flex items-center gap-1 border-b border-[#1A1917]/30 pb-0.5 font-mono text-[11px] font-semibold leading-none text-[#1A1917] transition-colors hover:border-[#B91C1C] hover:text-[#B91C1C]"
           >
-            All 8 Roles
-            <ArrowDownRight className="h-3.5 w-3.5" />
+            <span>All 8 Roles</span>
+            <ArrowDownRight className="h-3.5 w-3.5 shrink-0" />
           </a>
         </div>
         <p className="mt-1.5 text-xs leading-relaxed text-[#57534E]">{activeCard.summary}</p>
