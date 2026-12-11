@@ -252,6 +252,7 @@ export const ROLES: RoleProfile[] = [
 export interface GameStep {
   id: string;
   phase: 'night' | 'day';
+  isDayOneOnly?: boolean;
   stepNumber: string;
   title: string;
   activeRoles: string[];
@@ -313,6 +314,7 @@ export const GAME_PHASES: GameStep[] = [
   {
     id: 'day-sheriff',
     phase: 'day',
+    isDayOneOnly: true,
     stepNumber: 'D-01',
     title: 'Sheriff Election (Day 1)',
     activeRoles: ['Candidates', 'Non-Candidate Voters'],

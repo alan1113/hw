@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { GAME_PHASES } from '../data/werewolfData';
-import { Moon, Sun, ChevronLeft, ChevronRight, Volume2, Info } from 'lucide-react';
+import { Moon, Sun, Award, ChevronLeft, ChevronRight, Volume2, Info } from 'lucide-react';
 
 export function GameFlowSimulator() {
   const [stepIndex, setStepIndex] = useState(0);
   const currentStep = GAME_PHASES[stepIndex];
   const isNight = currentStep.phase === 'night';
+  const isDayOneOnly = Boolean(currentStep.isDayOneOnly);
 
   return (
     <section id="flow" className="border-b border-[#1A1917]/12 bg-[#FAF7F2] py-16 sm:py-20">
@@ -30,36 +31,65 @@ export function GameFlowSimulator() {
             {GAME_PHASES.map((step, idx) => {
               const active = idx === stepIndex;
               const stepIsNight = step.phase === 'night';
+              const stepIsSpecial = Boolean(step.isDayOneOnly);
+
+              const cardStyle = stepIsSpecial
+                ? active
+                  ? 'border-[#4338CA] bg-[#F8F8FD] shadow-[3px_3px_0px_0px_rgba(67,56,202,0.16)]'
+                  : 'border-[#4338CA]/30 bg-[#F8F8FD]/75 hover:border-[#4338CA]/60 hover:bg-[#F8F8FD]'
+                : active
+                  ? 'border-[#1A1917] bg-white shadow-[3px_3px_0px_0px_rgba(26,25,23,0.1)]'
+                  : 'border-[#1A1917]/10 bg-white/60 hover:bg-white';
+
+              const iconStyle = stepIsSpecial
+                ? active
+                  ? 'bg-[#4338CA] text-white'
+                  : 'bg-[#4338CA]/12 text-[#4338CA]'
+                : stepIsNight
+                  ? active
+                    ? 'bg-[#1A1917] text-[#FAF7F2]'
+                    : 'bg-[#1A1917]/8 text-[#1A1917]'
+                  : active
+                    ? 'bg-[#B45309] text-white'
+                    : 'bg-[#B45309]/12 text-[#B45309]';
+
               return (
                 <button
                   key={step.id}
                   type="button"
                   onClick={() => setStepIndex(idx)}
-                  className={`flex w-full items-center gap-3.5 rounded-xl border px-4 py-3 text-left transition-all ${
-                    active
-                      ? 'border-[#1A1917] bg-white shadow-[3px_3px_0px_0px_rgba(26,25,23,0.1)]'
-                      : 'border-[#1A1917]/10 bg-white/60 hover:bg-white'
-                  }`}
+                  className={`flex w-full items-center gap-3.5 rounded-xl border px-4 py-3 text-left transition-all ${cardStyle}`}
                 >
                   <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${
-                      stepIsNight
-                        ? active
-                          ? 'bg-[#1A1917] text-[#FAF7F2]'
-                          : 'bg-[#1A1917]/8 text-[#1A1917]'
-                        : active
-                          ? 'bg-[#B45309] text-white'
-                          : 'bg-[#B45309]/12 text-[#B45309]'
-                    }`}
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${iconStyle}`}
                   >
-                    {stepIsNight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+                    {stepIsSpecial ? (
+                      <Award className="h-4 w-4" />
+                    ) : stepIsNight ? (
+                      <Moon className="h-4 w-4" />
+                    ) : (
+                      <Sun className="h-4 w-4" />
+                    )}
                   </span>
 
                   <div className="min-w-0 flex-1">
-                    <span className="font-mono block text-[10px] font-semibold uppercase tracking-wider text-[#57534E]">
-                      {step.stepNumber}
-                    </span>
-                    <p className="truncate text-sm font-semibold text-[#1A1917]">{step.title}</p>
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`font-mono text-[10px] font-semibold uppercase leading-none tracking-wider ${
+                          stepIsSpecial ? 'text-[#4338CA]' : 'text-[#57534E]'
+                        }`}
+                      >
+                        {step.stepNumber}
+                      </span>
+                      {stepIsSpecial && (
+                        <span className="rounded-full bg-[#4338CA]/12 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase leading-none tracking-wider text-[#4338CA]">
+                          Day 1 Only
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 truncate text-sm font-semibold text-[#1A1917]">
+                      {step.title}
+                    </p>
                   </div>
                 </button>
               );
@@ -68,28 +98,47 @@ export function GameFlowSimulator() {
 
           {/* Active Stage Card */}
           <div className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-[#1A1917]/15 bg-white p-6 shadow-[6px_6px_0px_0px_rgba(26,25,23,0.08)] sm:p-8">
+            <div
+              className={`flex h-full flex-col justify-between rounded-2xl border bg-white p-6 shadow-[6px_6px_0px_0px_rgba(26,25,23,0.08)] sm:p-8 ${
+                isDayOneOnly ? 'border-[#4338CA]/35' : 'border-[#1A1917]/15'
+              }`}
+            >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1A1917]/10 pb-4">
                   <span
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-xs font-semibold leading-none ${
-                      isNight
-                        ? 'bg-[#1A1917] text-[#FAF7F2]'
-                        : 'bg-[#B45309]/12 text-[#B45309]'
+                      isDayOneOnly
+                        ? 'bg-[#4338CA] text-white'
+                        : isNight
+                          ? 'bg-[#1A1917] text-[#FAF7F2]'
+                          : 'bg-[#B45309]/12 text-[#B45309]'
                     }`}
                   >
-                    {isNight ? (
+                    {isDayOneOnly ? (
+                      <Award className="h-3.5 w-3.5 shrink-0" />
+                    ) : isNight ? (
                       <Moon className="h-3.5 w-3.5 shrink-0" />
                     ) : (
                       <Sun className="h-3.5 w-3.5 shrink-0" />
                     )}
                     <span>
-                      {isNight ? 'Night Phase' : 'Day Phase'} · {currentStep.stepNumber}
+                      {isDayOneOnly
+                        ? 'Day 1 Special'
+                        : isNight
+                          ? 'Night Phase'
+                          : 'Day Phase'}{' '}
+                      · {currentStep.stepNumber}
                     </span>
                   </span>
 
-                  <span className="rounded-full border border-[#1A1917]/15 bg-[#FAF7F2] px-3 py-1 font-mono text-[11px] font-medium text-[#57534E]">
-                    12-Player Sequence
+                  <span
+                    className={`rounded-full border px-3 py-1 font-mono text-[11px] font-medium ${
+                      isDayOneOnly
+                        ? 'border-[#4338CA]/25 bg-[#F8F8FD] text-[#4338CA]'
+                        : 'border-[#1A1917]/15 bg-[#FAF7F2] text-[#57534E]'
+                    }`}
+                  >
+                    {isDayOneOnly ? 'Day 1 Opening Event' : '12-Player Sequence'}
                   </span>
                 </div>
 
