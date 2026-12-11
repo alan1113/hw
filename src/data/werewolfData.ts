@@ -1,23 +1,20 @@
 export type Faction = 'village' | 'special' | 'werewolf' | 'neutral';
 
 export interface AuthorInfo {
-  authorName: string;
-  studentId: string;
+  authors: string[];
   course: string;
   instructor: string;
   semester: string;
 }
 
 /**
- * Reserved assignment metadata for the footer colophon.
- * Fill in any non-empty string below when ready to display your details.
+ * Assignment metadata displayed in the footer colophon.
  */
 export const AUTHOR_INFO: AuthorInfo = {
-  authorName: '',
-  studentId: '',
-  course: '',
-  instructor: '',
-  semester: '',
+  authors: ['114550061 陳宥家', '111550048 温竣翔'],
+  course: 'Multigenre English Writing',
+  instructor: 'Ching-Fen Chang',
+  semester: '2026 Fall',
 };
 
 export interface TimelineEvent {

@@ -3,8 +3,6 @@ import { ArrowUp, Moon } from 'lucide-react';
 
 export function Footer() {
   const fields = [
-    { label: 'Author', value: AUTHOR_INFO.authorName },
-    { label: 'Student ID', value: AUTHOR_INFO.studentId },
     { label: 'Course', value: AUTHOR_INFO.course },
     { label: 'Instructor', value: AUTHOR_INFO.instructor },
     { label: 'Semester', value: AUTHOR_INFO.semester },
@@ -52,13 +50,21 @@ export function Footer() {
                 Assignment Information
               </h3>
               <dl className="mt-3 space-y-2 text-xs">
+                <div className="flex items-start justify-between gap-4 border-b border-white/8 pb-1.5">
+                  <dt className="font-mono text-white/55">Authors</dt>
+                  <dd className="text-right font-medium text-white/90">
+                    {AUTHOR_INFO.authors.map((author) => (
+                      <div key={author}>{author}</div>
+                    ))}
+                  </dd>
+                </div>
                 {fields.map((field) => (
                   <div
                     key={field.label}
                     className="flex items-center justify-between gap-4 border-b border-white/8 pb-1.5 last:border-b-0 last:pb-0"
                   >
                     <dt className="font-mono text-white/55">{field.label}</dt>
-                    <dd className="font-medium text-white/90">
+                    <dd className="text-right font-medium text-white/90">
                       {field.value.trim() ? field.value : '—'}
                     </dd>
                   </div>
