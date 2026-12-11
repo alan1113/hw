@@ -65,7 +65,7 @@ export function RoleCodex() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">
-              03 / Character Dossier
+              03 / Roles &amp; Abilities
             </span>
             <h2 className="font-editorial mt-2 text-3xl font-bold tracking-tight text-[#1A1917] sm:text-4xl">
               The 12-Player Role Directory
